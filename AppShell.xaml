@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="SignInWorkout.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:SignInWorkout.Views"
+    xmlns:maui="clr-namespace:SignInWorkout"
+    xmlns:vm="clr-namespace:SignInWorkout.ViewModels"
+    x:DataType="vm:AppShellViewModel"
+    Shell.NavBarHasShadow="False">
+
+    <Shell.Resources>
+        <Style ApplyToDerivedTypes="True" TargetType="Shell">
+            <Setter Property="Shell.BackgroundColor" Value="#0F2027" />
+            <Setter Property="Shell.TitleColor" Value="White" />
+            <Setter Property="Shell.UnselectedColor" Value="#99FFFFFF" />
+        </Style>
+    </Shell.Resources>
+
+    <Shell.TitleView>
+        <HorizontalStackLayout
+            Padding="0,0,10,0"
+            Spacing="8"
+            VerticalOptions="Center">
+
+            <Button
+                Padding="0"
+                BackgroundColor="#22FFFFFF"
+                Command="{Binding GoToHomeCommand}"
+                CornerRadius="10"
+                FontFamily="MaterialIcons"
+                FontSize="24"
+                HeightRequest="46"
+                Text="&#xe88a;"
+                TextColor="#00B4DB"
+                WidthRequest="48" />
+
+            <Button
+                Padding="0"
+                BackgroundColor="#22FFFFFF"
+                Command="{Binding GoToAccountCommand}"
+                CornerRadius="10"
+                FontFamily="MaterialIcons"
+                FontSize="24"
+                HeightRequest="46"
+                Text="&#xe7fd;"
+                TextColor="#00B4DB"
+                WidthRequest="48" />
+
+            <Button
+                Padding="0"
+                BackgroundColor="#22FFFFFF"
+                Command="{Binding GoToAdminCommand}"
+                CornerRadius="10"
+                FontFamily="MaterialIcons"
+                FontSize="24"
+                HeightRequest="46"
+                IsVisible="{Binding IsAdmin}"
+                Text="&#xf02e;"
+                TextColor="#4FC3F7"
+                WidthRequest="48" />
+
+            <Button
+                Padding="0"
+                BackgroundColor="#22FFFFFF"
+                Command="{Binding LogoutCommand}"
+                CornerRadius="10"
+                FontFamily="MaterialIcons"
+                FontSize="24"
+                HeightRequest="46"
+                Text="&#xe9ba;"
+                TextColor="#FF8A80"
+                WidthRequest="48" />
+
+        </HorizontalStackLayout>
+    </Shell.TitleView>
+
+    <ShellContent
+        Title="Home"
+        ContentTemplate="{DataTemplate maui:MainPage}"
+        Route="MainPage" />
+
+    <ShellContent
+        Title="Account"
+        ContentTemplate="{DataTemplate local:UserDetailsPage}"
+        Route="UserDetailsPage"
+        Shell.FlyoutItemIsVisible="False" />
+
+    <ShellContent
+        Title="Admin"
+        ContentTemplate="{DataTemplate local:AdminPage}"
+        Route="AdminPage"
+        Shell.FlyoutItemIsVisible="False" />
+
+    <ShellContent
+        Title="Users"
+        ContentTemplate="{DataTemplate local:UsersListPage}"
+        Route="UsersListPage"
+        Shell.FlyoutItemIsVisible="False" />
+
+</Shell>

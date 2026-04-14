@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="SignInWorkout.Views.SignUpPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+    xmlns:vm="clr-namespace:SignInWorkout.ViewModels"
+    x:DataType="vm:SignUpViewModel"
+    NavigationPage.HasNavigationBar="False">
+
+    <ContentPage.Resources>
+        <Style x:Key="InvalidEntryStyle" TargetType="Entry">
+            <Setter Property="TextColor" Value="#FF8A80" />
+        </Style>
+        <Style x:Key="ValidEntryStyle" TargetType="Entry">
+            <Setter Property="TextColor" Value="White" />
+        </Style>
+    </ContentPage.Resources>
+
+    <ContentPage.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Offset="0.0" Color="#0F2027" />
+            <GradientStop Offset="0.5" Color="#203A43" />
+            <GradientStop Offset="1.0" Color="#2C5364" />
+        </LinearGradientBrush>
+    </ContentPage.Background>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="40,50,40,40" Spacing="16">
+
+            <Label
+                Margin="0,0,0,20"
+                CharacterSpacing="1"
+                FontAttributes="Bold"
+                FontSize="32"
+                HorizontalOptions="Center"
+                Text="Sign Up"
+                TextColor="White" />
+
+            <Border
+                Padding="14,0"
+                BackgroundColor="#22FFFFFF"
+                Stroke="#44FFFFFF"
+                StrokeShape="RoundRectangle 10"
+                StrokeThickness="1">
+                <Entry
+                    FontSize="16"
+                    HeightRequest="55"
+                    Placeholder="First Name"
+                    PlaceholderColor="#BBFFFFFF"
+                    Text="{Binding FirstName}"
+                    TextColor="White" />
+            </Border>
+
+            <Border
+                Padding="14,0"
+                BackgroundColor="#22FFFFFF"
+                Stroke="#44FFFFFF"
+                StrokeShape="RoundRectangle 10"
+                StrokeThickness="1">
+                <Entry
+                    FontSize="16"
+                    HeightRequest="55"
+                    Placeholder="Last Name"
+                    PlaceholderColor="#BBFFFFFF"
+                    Text="{Binding LastName}"
+                    TextColor="White" />
+            </Border>
+
+            <Border
+                Padding="14,0"
+                BackgroundColor="#22FFFFFF"
+                Stroke="#44FFFFFF"
+                StrokeShape="RoundRectangle 10"
+                StrokeThickness="1">
+                <Entry
+                    FontSize="16"
+                    HeightRequest="55"
+                    Keyboard="Email"
+                    Placeholder="Email"
+                    PlaceholderColor="#BBFFFFFF"
+                    Text="{Binding UserEmail}">
+                    <Entry.Behaviors>
+                        <toolkit:EmailValidationBehavior
+                            Flags="ValidateOnValueChanged"
+                            InvalidStyle="{StaticResource InvalidEntryStyle}"
+                            ValidStyle="{StaticResource ValidEntryStyle}" />
+                    </Entry.Behaviors>
+                </Entry>
+            </Border>
+
+            <Border
+                BackgroundColor="#22FFFFFF"
+                Stroke="#44FFFFFF"
+                StrokeShape="RoundRectangle 10"
+                StrokeThickness="1">
+                <Grid
+                    Padding="14,0,4,0"
+                    ColumnDefinitions="*,Auto"
+                    HeightRequest="55">
+                    <Entry
+                        BackgroundColor="Transparent"
+                        FontSize="16"
+                        IsPassword="{Binding EntryAsPassword}"
+                        Placeholder="Password"
+                        PlaceholderColor="#BBFFFFFF"
+                        Text="{Binding UserPassword}"
+                        TextColor="White"
+                        VerticalOptions="Center" />
+                    <Button
+                        Grid.Column="1"
+                        Padding="0"
+                        BackgroundColor="Transparent"
+                        Command="{Binding ShowPasswordCommand}"
+                        FontFamily="MaterialIcons"
+                        FontSize="22"
+                        HeightRequest="44"
+                        Text="{Binding PasswordIconCode}"
+                        TextColor="#4FC3F7"
+                        VerticalOptions="Center"
+                        WidthRequest="44" />
+                </Grid>
+            </Border>
+
+            <Border
+                Padding="14,0"
+                BackgroundColor="#22FFFFFF"
+                Stroke="#44FFFFFF"
+                StrokeShape="RoundRectangle 10"
+                StrokeThickness="1">
+                <Entry
+                    FontSize="16"
+                    HeightRequest="55"
+                    Keyboard="Telephone"
+                    Placeholder="Mobile Number"
+                    PlaceholderColor="#BBFFFFFF"
+                    Text="{Binding UserMobile}"
+                    TextColor="White" />
+            </Border>
+
+            <Label
+                Margin="0,2,0,0"
+                FontSize="13"
+                HorizontalTextAlignment="Center"
+                IsVisible="{Binding ErrorVisible}"
+                Text="{Binding ErrorMessage}"
+                TextColor="#FF8A80" />
+
+            <Button
+                Margin="0,10,0,0"
+                BackgroundColor="#00B4DB"
+                Command="{Binding SignUpCommand}"
+                CornerRadius="10"
+                FontAttributes="Bold"
+                FontSize="18"
+                HeightRequest="55"
+                IsEnabled="{Binding IsSignUpButtonEnabled}"
+                Text="Sign Up"
+                TextColor="White" />
+
+            <HorizontalStackLayout Margin="0,15,0,20" HorizontalOptions="Center">
+                <Label
+                    FontSize="14"
+                    Text="Already have an account? "
+                    TextColor="#D1D1D1"
+                    VerticalTextAlignment="Center" />
+                <Button
+                    Padding="5,0"
+                    BackgroundColor="Transparent"
+                    Command="{Binding NavigateToSignInCommand}"
+                    FontAttributes="Bold"
+                    FontSize="14"
+                    Text="Sign In"
+                    TextColor="#00B4DB" />
+            </HorizontalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
