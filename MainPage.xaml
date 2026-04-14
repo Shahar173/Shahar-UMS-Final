@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="SignInWorkout.MainPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:SignInWorkout.ViewModels"
+    x:DataType="vm:MainPageViewModel"
+    BackgroundColor="#F5F5F5">
+
+    <VerticalStackLayout Padding="24,30" Spacing="10">
+
+        <HorizontalStackLayout Spacing="10" VerticalOptions="Start">
+            <Label
+                FontAttributes="Bold"
+                FontSize="17"
+                Text="{Binding WelcomeText}"
+                TextColor="#6C3CE0"
+                VerticalOptions="Center" />
+            <Button
+                BackgroundColor="#6C3CE0"
+                Command="{Binding GoToAccountCommand}"
+                CornerRadius="20"
+                FontFamily="MaterialIcons"
+                FontSize="18"
+                HeightRequest="36"
+                Padding="0"
+                Text="&#xe927;"
+                TextColor="White"
+                VerticalOptions="Center"
+                WidthRequest="36" />
+        </HorizontalStackLayout>
+
+        <Label
+            FontSize="15"
+            Margin="0,10,0,0"
+            Text="Make your greatest app here!"
+            TextColor="#999999" />
+
+    </VerticalStackLayout>
+</ContentPage>

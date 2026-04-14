@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="SignInWorkout.Views.UsersListPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:models="clr-namespace:SignInWorkout.Models"
+    xmlns:vm="clr-namespace:SignInWorkout.ViewModels"
+    x:DataType="vm:UsersListViewModel"
+    BackgroundColor="#F5F5F5">
+
+    <Grid RowDefinitions="Auto,Auto,*">
+
+        <Label
+            Grid.Row="0"
+            FontAttributes="Bold"
+            FontSize="26"
+            HorizontalOptions="Center"
+            Margin="0,20,0,8"
+            Text="Users List"
+            TextColor="#4DB6AC" />
+
+        <Grid Grid.Row="1" ColumnDefinitions="*,Auto" Margin="12,0,12,8">
+            <SearchBar
+                BackgroundColor="White"
+                Placeholder="find user"
+                PlaceholderColor="#AAAAAA"
+                SearchCommand="{Binding SearchCommand}"
+                Text="{Binding SearchText}" />
+            <Button
+                Grid.Column="1"
+                BackgroundColor="#4DB6AC"
+                Command="{Binding ClearFilterCommand}"
+                CornerRadius="8"
+                FontFamily="MaterialIcons"
+                FontSize="20"
+                HeightRequest="44"
+                Margin="6,6,0,6"
+                Padding="0"
+                Text="&#xf0b0;"
+                TextColor="White"
+                WidthRequest="44" />
+        </Grid>
+
+        <CollectionView
+            x:Name="UsersCollection"
+            Grid.Row="2"
+            ItemsSource="{Binding AllUsers}"
+            SelectionMode="None">
+
+            <CollectionView.EmptyView>
+                <Label
+                    FontSize="18"
+                    HorizontalTextAlignment="Center"
+                    Margin="0,60"
+                    Text="No users found."
+                    TextColor="#AAAAAA" />
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:User">
+                    <Border
+                        Margin="12,5"
+                        Padding="16,12"
+                        BackgroundColor="White"
+                        Stroke="#E0E0E0"
+                        StrokeShape="RoundRectangle 10"
+                        StrokeThickness="1">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer
+                                Command="{Binding BindingContext.UserDetailsPageCommand, Source={x:Reference UsersCollection}}"
+                                CommandParameter="{Binding .}" />
+                        </Border.GestureRecognizers>
+                        <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" RowSpacing="4">
+                            <HorizontalStackLayout>
+                                <Label
+                                    FontAttributes="Bold"
+                                    FontSize="15"
+                                    Text="{Binding FirstName}"
+                                    TextColor="#222222" />
+                                <Label
+                                    FontAttributes="Bold"
+                                    FontSize="15"
+                                    Margin="5,0,0,0"
+                                    Text="{Binding LastName}"
+                                    TextColor="#222222" />
+                            </HorizontalStackLayout>
+                            <Label
+                                Grid.Row="1"
+                                FontSize="13"
+                                Text="{Binding UserEmail}"
+                                TextColor="#888888" />
+                            <Border
+                                Grid.RowSpan="2"
+                                Grid.Column="1"
+                                BackgroundColor="#F0F0F0"
+                                Padding="10,5"
+                                StrokeShape="RoundRectangle 14"
+                                VerticalOptions="Center">
+                                <Label
+                                    FontSize="12"
+                                    Text="{Binding RegDate, StringFormat='{0:dd/MM/yyyy}'}"
+                                    TextColor="#555555" />
+                            </Border>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </Grid>
+</ContentPage>
