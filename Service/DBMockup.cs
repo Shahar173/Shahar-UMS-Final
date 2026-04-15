@@ -1,4 +1,4 @@
-using SignInWorkout.Models;
+﻿using SignInWorkout.Models;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -26,9 +26,9 @@ namespace SignInWorkout.Service
             _users = new List<User>
             {
                 new User { Id = 1, FirstName = "Shahar", LastName = "Eizenberg", UserEmail = "eizshahar@gmail.com", UserPassword = "admin", UserMobile = "0547528249", IsAdmin = true, RegDate = DateTime.Now.AddDays(-30)},
-                new User { Id = 2, FirstName = "Panda", LastName = "Po", UserEmail = "user1@mail.com", UserPassword = "pass1", UserMobile = "0503965294", IsAdmin = false, RegDate = DateTime.Now.AddDays(-20) },
-                new User { Id = 3, FirstName = "Master", LastName = "Shifu", UserEmail = "user1@mail.com", UserPassword = "pass2", UserMobile = "0516925893", IsAdmin = false, RegDate = DateTime.Now.AddDays(-10) },
-            
+                new User { Id = 2, FirstName = "Panda", LastName = "Po", UserEmail = "panda@mail.com", UserPassword = "pass1", UserMobile = "0503965294", IsAdmin = false, RegDate = DateTime.Now.AddDays(-20) },
+                new User { Id = 3, FirstName = "Master", LastName = "Shifu", UserEmail = "shifu@mail.com", UserPassword = "pass2", UserMobile = "0516925893", IsAdmin = false, RegDate = DateTime.Now.AddDays(-10) },
+                new User { Id = 4, FirstName = "Test", LastName = "User", UserEmail = "test@mail.com", UserPassword = "pass3", UserMobile = "0516938493", IsAdmin = false, RegDate = DateTime.Now.AddDays(-5) }
             };
         }
 
@@ -53,14 +53,20 @@ namespace SignInWorkout.Service
 
         public void RemoveUser(User user)
         {
-            if (user != null)
-                _users.Remove(user);
+            if (user != null && !string.IsNullOrEmpty(user.UserEmail))
+            {
+                var userToDelete = _users.FirstOrDefault(u => u.UserEmail.Equals(user.UserEmail, StringComparison.OrdinalIgnoreCase));
+                if (userToDelete != null)
+                {
+                    _users.Remove(userToDelete);
+                }
+            }
         }
 
         public void UpdateUser(User user)
         {
             if (user == null) return;
-            var index = _users.FindIndex(u => u.Id == user.Id);
+            var index = _users.FindIndex(u => u.UserEmail.Equals(user.UserEmail, StringComparison.OrdinalIgnoreCase));
             if (index >= 0)
                 _users[index] = user;
         }
